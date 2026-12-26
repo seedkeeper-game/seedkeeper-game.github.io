@@ -40,7 +40,7 @@ function conds(s){const L=(D.xs||[]).map((c,i)=>({c,i})).filter(o=>o.c.x===s),A=
  ${(CD0.K[q.k].o||[]).map(([t,f,...v])=>`<div class="row"><span class="lb">${t}</span>${(v.length?v:CD0.TF).map(([a,b])=>ch(j+'|'+f,a,b,q[f]===a)).join('')}</div>`).join('')}`).join('')}
  ${(A.a||[]).length<2?'<button id="cAnd" class="cnew">+ 동시에 맞아야 할 조건</button>':''}
  <div class="row"><span class="lb">얼마나</span>${ch('h',1,'절반',A.h)}${ch('h',0,'전부',!A.h)}</div>
- <p class="sub">${CD0.multi(A)?`<b>아래가 ${A.a.length>1?'셋 다':'둘 다'} 맞는 순간 팔아요.</b>${CD0.parts(A).map(q=>`<br>· ${CD0.J[q.k](q)}`).join('')}<br>${A.a.length>1?'셋':'둘'} 중 하나만 맞으면 안 팔아요. 이미 다 맞아 있으면, 한 번 풀렸다가 다시 맞을 때예요.`:CD0.K[A.k].w(A)}${s==='t'&&A.k!=='pct'?' 수수료까지 빼고 벌고 있을 때만요.':''}${A.h?' 한 종목에 한 번만 걸려요.':''}</p>
+ <p class="sub">${CD0.multi(A)?`<b>아래가 ${A.a.length>1?'셋 다':'둘 다'} 맞는 순간 팔아요.</b>${CD0.parts(A).map(q=>`<br>· ${CD0.J[q.k](q)}`).join('')}<br>${A.a.length>1?'셋':'둘'} 중 하나만 맞으면 안 팔아요. 이미 다 맞아 있으면, 한 번 풀렸다가 다시 맞을 때예요.`:CD0.K[A.k].w(A)}${s==='t'&&A.k!=='pct'&&A.k!=='bb'?' 수수료까지 빼고 벌고 있을 때만요.':''}${A.h?' 한 종목에 한 번만 걸려요.':''}</p>
  <div class="row"><button id="cNo">취소</button><button id="cOk" class="main">${cu.at===undefined?'이 조건 넣기':'이 조건으로'}</button></div></div>`:(D.xs||[]).length<8?`<button class="cnew" data-cn="${s}">+ ${nm} 조건 추가</button>`:'<p class="sub">조건은 모두 8개까지 넣을 수 있어요.</p>'}`}
 // 이름난 트레이더의 원칙 고르기. 고르면 원칙 창에 담기고, '이렇게 바꾸기'를 눌러야 내 원칙이 된다
 let pg='';
