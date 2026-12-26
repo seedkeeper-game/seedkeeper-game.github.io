@@ -19,11 +19,11 @@ const bloom=k=>{if(FL.k[k])return false;FL.k[k]=1;FL.n++;store('seed-flowers-v1'
 function open(h,wide){$('body').innerHTML=h;$('dbar').hidden=!!$('no');$('dlg').className=wide?'wide':'';if(!$('dlg').open)$('dlg').showModal();$('body').focus({preventScroll:true});$('body').scrollTop=0;trap()}
 const close=()=>{if($('dlg').open)$('dlg').close()};
 // 창 위쪽 '돌아가기'. 앞 화면이 있으면 그리로, 없으면 창을 닫는다. 고르기 창(흔들기)에서는 숨긴다
-$('dback').onclick=()=>{const e=['lbk2','uNo'].map($).find(Boolean);if(e)return e.click();const k=$('ok');if(k&&mode==='day'&&Day.S&&!Day.S.open&&!Day.S.done){close();return $('dbk').click()}if(k&&(mode==='long'||k.textContent==='오늘 일지 보기'))return k.click();close()};
-let mode='home';function show(m){mode=m;for(const k of['home','day','long','study'])$(k).hidden=k!==m;document.body.className=m;scrollTo(0,0);trap()}
+$('dback').onclick=()=>{const e=['lbk2','uNo'].map($).find(Boolean);if(e)return e.click();const k=$('ok');if(k&&mode==='day'&&Day.S&&!Day.S.open&&!Day.S.done){close();return $('dbk').click()}if(k&&k.textContent==='오늘 일지 보기')return k.click();close()};
+let mode='home';function show(m){mode=m;for(const k of['home','day','study'])$(k).hidden=k!==m;document.body.className=m;scrollTo(0,0);trap()}
 // 폰의 뒤로 가기를 누르면 화면을 나가지 않고, 전체보기 → 창 → 놀이 화면 → 첫 화면 순서로 하나씩 돌아간다
 function trap(){if(mode==='home'&&!$('dlg').open)return;try{if(!history.state||!history.state.seed)history.pushState({seed:1},'')}catch{}}
-addEventListener('popstate',()=>{if(Big.on)Big.close();else if($('dlg').open){if(!$('dbar').hidden)$('dback').click()}else if(mode!=='home'){const b=$({day:'dbk',long:'lbk',study:'sbk'}[mode]);b&&b.click()}trap()});
+addEventListener('popstate',()=>{if(Big.on)Big.close();else if($('dlg').open){if(!$('dbar').hidden)$('dback').click()}else if(mode!=='home'){const b=$({day:'dbk',study:'sbk'}[mode]);b&&b.click()}trap()});
 // 이야기 네 컷
 function story(done){const box=c=>pic({W:360,H:230,...c}),wv=(y,c='#fff',o=.7)=>ln(`M-20 ${y}`+'q9-5 18 0t18 0'.repeat(12),2,c,` opacity="${o}"`);
  const C=[
@@ -45,13 +45,13 @@ function gab(t){const id=++gabN,box=$('hR'),b=document.createElement('span'),a=d
    if(me){const W=box.clientWidth,H=box.clientHeight,[hx,hy]=HEAD[t],bw=b.offsetWidth,l=Math.max(6,Math.min(W-bw-6,hx/360*W-bw*.42));b.style.cssText=`left:${l}px;bottom:${(1-hy/250)*H+8}px;--t:${Math.max(14,Math.min(bw-22,hx/360*W-l-6))}px`}else b.style.cssText='';
    gabT=setTimeout(go,1700+x.length*95)};go()};gabT=setTimeout(run,1300)}
 // 첫 화면: 달수네 집이 그대로 보인다
-let homeT=0;function home(){Day.halt();show('home');close();const d=store('seed-day-v1'),l=store('seed-game-v1'),v=store('seed-live-v1'),has=!!(v&&v.live&&v.pos),t=has&&v.home!==undefined?v.home:3,net=has?(v.tot===undefined?v.start:v.tot):A0,p=net-A0;
+let homeT=0;function home(){Day.halt();show('home');close();const d=store('seed-day-v1'),v=store('seed-live-v1'),has=!!(v&&v.live&&v.pos),t=has&&v.home!==undefined?v.home:3,net=has?(v.tot===undefined?v.start:v.tot):A0,p=net-A0;
  $('logo').innerHTML=seedArt('joy',1.01);$('hR').innerHTML=roomPic(t,net/A0)+`<span class="tag">${homeIc(t)}${HOMES[t].n}</span>`;gab(t);
  $('hM').innerHTML=(has?`<button id="hA">내 계좌 ›<b>${won(net)}</b><span class="${cl(p)}">1억에서 ${pw(p)}${v.debt?` · 빌린 돈 ${won(v.debt)}`:''}</span></button>`:`<div>처음 받는 시드<b>${won(net)}</b><span>지키면 집도 그대로, 잃으면 이사해요</span></div>`)+'<button id="hG">집과 대출</button>';if(has)$('hA').onclick=()=>{$('hA').firstChild.textContent='계좌 여는 중';setTimeout(()=>{Day.peek();Day.acct()},30)};
  $('hG').onclick=$('hR').onclick=()=>{if(has){$('hG').textContent='문 여는 중';setTimeout(()=>{Day.peek();House.sheet()},30)}else{Day.peek();House.sheet()}};
  const now=()=>{if(mode!=='home')return clearInterval(homeT);$('hN').textContent=hhmmss()};$('hV').innerHTML=`<b>실시간 장</b><span><i class="dot"></i>지금 <em id="hN"></em> · 1분봉은 1분, 5분봉은 5분</span>`;now();clearInterval(homeT);homeT=setInterval(now,1000);
- $('hD').innerHTML='<b>4분 연습</b><span>하루 장을 4분에</span>';$('hL').innerHTML='<b>느긋 60일</b><span>자고 일어나며</span>';$('hS').innerHTML='<b>차트 공부방</b><span>매매법 9가지와 트레이더 원칙 11가지</span>';
-$('hB').innerHTML=`저장 백업<small>${Backup.note(has)}</small>`;$('hB').onclick=()=>Backup.show();$('hC').innerHTML=(d&&!d.done&&d.open?`<button data-c="day">4분 연습 이어서 하기 (${d.t?hhmmF(d.t):'09:00'})</button>`:'')+(l&&l.eq&&l.d<119&&l.eq.length>1?`<button data-c="long">느긋 60일 이어서 하기 (${119-l.d}일 남음)</button>`:'');
+ $('hD').innerHTML='<b>4분 연습</b><span>하루 장을 4분에</span>';$('hS').innerHTML='<b>차트 공부방</b><span>매매법과 원칙 20가지</span>';
+$('hB').innerHTML=`저장 백업<small>${Backup.note(has)}</small>`;$('hB').onclick=()=>Backup.show();$('hC').innerHTML=(d&&!d.done&&d.open?`<button data-c="day">4분 연습 이어서 하기 (${d.t?hhmmF(d.t):'09:00'})</button>`:'');
  store('seed-ping',1);$('hF').textContent=noSave?'이 브라우저에는 저장이 안 돼요. 창을 닫으면 지금까지 한 게 사라져요.':FL.n?`지금까지 핀 행복 꽃 ${FL.n}송이`:'돈과 마음을 둘 다 지키면 창가에 꽃이 한 송이 피어요.'}
 const hhmmF=t=>{const x=540+Math.min(390,Math.floor(t/SUB));return String(x/60|0).padStart(2,'0')+':'+String(x%60).padStart(2,'0')},hhmmss=()=>{const s=Day.nowK().s;return[s/3600|0,s/60%60|0,s%60].map(x=>String(x).padStart(2,'0')).join(':')};
 // 이 게임은 차트만 보고 한다는 안내. 처음 들어갈 때 한 번, 그 뒤로는 첫 화면에서 다시 볼 수 있다

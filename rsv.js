@@ -1,4 +1,4 @@
-// 예약 주문. 값을 정해 걸어 두면 그 값에 닿을 때 저절로 사고판다. 세 가지 모드가 함께 쓴다
+// 예약 주문. 값을 정해 걸어 두면 그 값에 닿을 때 저절로 사고판다. 두 가지 모드가 함께 쓴다
 // get()이 돌려주는 값: i, p(지금 값), cash, cap(한 번에 사는 돈), have, avg, refs[[이름,값]], list[], add(o), del(id), rule(살 때 따라붙는 원칙), free(한 번에 걸 수 있는 수)
 const Rsv=(()=>{let get=null,b=1,px=0,k=.25,tm=0;const MAX=10;
 const snap1=x=>{const t=tick(x);return Math.max(t,Math.round(x/t)*t)},diff=(a,p)=>{const r=a/p-1;return Math.abs(r)<5e-6?'지금 값과 같아요':`지금보다 ${sg(r,2)}`};

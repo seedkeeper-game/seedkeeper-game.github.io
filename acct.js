@@ -1,4 +1,4 @@
-// 내 계좌. 실시간 장, 4분 연습, 느긋 60일이 같은 화면을 함께 쓴다
+// 내 계좌. 실시간 장과 4분 연습이 같은 화면을 함께 쓴다
 // get()이 돌려주는 값: name, net, base, today, cash, debt, int, items[{i,q,avg,p,g,m}], moves[{i,r}], curve[[분,금액]], lab(분), notes[], log[], days[], ord[], del(id), rsv(), rule{t,memo,cap,edit(i)}, pick(i), foot
 const Acct=(()=>{let get=null,V=null,more=0,sig='',AW=null;
 const X0=8,X1=332,Y0=22,Y1=94;

@@ -1,4 +1,4 @@
-// 차트 전체보기. 단타와 느긋이 함께 쓴다. 가로 버튼을 누르면 화면을 돌려 옆으로 넓게 본다
+// 차트 전체보기. 가로 버튼을 누르면 화면을 돌려 옆으로 넓게 본다
 // c: title(), price(), tf, setTf(k), opt(V) 차트 그릴 값, tabs(el), info(), acts[[이름,클래스,하는 일]]
 const Big=(()=>{let c=null,rot=false;const V={z:1,n:60,off:0,cross:-1,L:null},D=$('big'),I=$('bgi');
 const size=()=>{const w=innerWidth,h=innerHeight,r=rot&&w<h;I.className=(r?'rot ':'')+(r||w>h?'wide':'');I.style.width=(r?h:w)+'px';I.style.height=(r?w:h)+'px';V.rot=r;$('bgc').style.touchAction=r?'none':'pan-y';$('bgr').textContent=rot?'세로':'가로';$('bgr').hidden=w>h};
