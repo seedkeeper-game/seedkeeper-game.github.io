@@ -50,7 +50,7 @@ let homeT=0;function home(){Day.halt();show('home');close();const d=store('seed-
  $('hM').innerHTML=(has?`<button id="hA">내 계좌 ›<b>${won(net)}</b><span class="${cl(p)}">1억에서 ${pw(p)}${v.debt?` · 빌린 돈 ${won(v.debt)}`:''}</span></button>`:`<div>처음 받는 시드<b>${won(net)}</b><span>지키면 집도 그대로, 잃으면 이사해요</span></div>`)+'<button id="hG">집과 대출</button>';if(has)$('hA').onclick=()=>{$('hA').firstChild.textContent='계좌 여는 중';setTimeout(()=>{Day.peek();Day.acct()},30)};
  $('hG').onclick=$('hR').onclick=()=>{if(has){$('hG').textContent='문 여는 중';setTimeout(()=>{Day.peek();House.sheet()},30)}else{Day.peek();House.sheet()}};
  const now=()=>{if(mode!=='home')return clearInterval(homeT);$('hN').textContent=hhmmss()};$('hV').innerHTML=`<b>실시간 장</b><span><i class="dot"></i>지금 <em id="hN"></em> · 1분봉은 1분, 5분봉은 5분</span>`;now();clearInterval(homeT);homeT=setInterval(now,1000);
- $('hD').innerHTML='<b>4분 연습</b><span>하루 장을 4분에</span>';$('hS').innerHTML='<b>차트 공부방</b><span>매매법과 원칙 20가지</span>';
+ $('hD').innerHTML='<b>4분 연습</b><span>하루 장을 4분에</span>';$('hS').innerHTML='<b>차트 공부방</b><span>1분봉부터 일봉까지 30가지</span>';
 $('hB').innerHTML=`저장 백업<small>${Backup.note(has)}</small>`;$('hB').onclick=()=>Backup.show();$('hC').innerHTML=(d&&!d.done&&d.open?`<button data-c="day">4분 연습 이어서 하기 (${d.t?hhmmF(d.t):'09:00'})</button>`:'');
  store('seed-ping',1);$('hF').textContent=noSave?'이 브라우저에는 저장이 안 돼요. 창을 닫으면 지금까지 한 게 사라져요.':FL.n?`지금까지 핀 행복 꽃 ${FL.n}송이`:'돈과 마음을 둘 다 지키면 창가에 꽃이 한 송이 피어요.'}
 const hhmmF=t=>{const x=540+Math.min(390,Math.floor(t/SUB));return String(x/60|0).padStart(2,'0')+':'+String(x%60).padStart(2,'0')},hhmmss=()=>{const s=Day.nowK().s;return[s/3600|0,s/60%60|0,s%60].map(x=>String(x).padStart(2,'0')).join(':')};
