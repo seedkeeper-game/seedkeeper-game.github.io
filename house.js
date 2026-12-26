@@ -20,7 +20,7 @@ function sheet(v){const S=Day.S,has=!!(S&&S.live),net=has?Day.total():A0,debt=ha
  <div><h2>${HOMES[t].n}</h2><p>${HOMES[t].d}</p></div>
  ${has?`<div class="trio"><div>내 돈<b>${won(net)}</b></div><div>1억에서<b class="${cl(p)}">${pw(p)}</b></div><div>빌린 돈<b>${won(debt)}</b></div></div>
  ${nx!==cur?`<div class="tip mv"><b>${nx?`지금 퇴근하면 ${ro(HOMES[nx].v||HOMES[nx].n)} 이사해요`:'지금 퇴근하면 집이 없어져요'}</b>이사는 퇴근할 때와 자정에 정해져요.</div>`:''}
- <div class="row"><button id="hl">대출받기</button><button id="hp" ${debt?'':'disabled'}>갚기</button></div>`:'<div class="tip"><b>아직 이사 전이에요</b>실시간 단타를 시작하면 이 집에서 살게 돼요. 다른 집은 아래에서 구경할 수 있어요.</div>'}
+ <div class="row"><button id="hl">대출받기</button><button id="hp" ${debt?'':'disabled'}>갚기</button></div>`:'<div class="tip"><b>아직 이사 전이에요</b>실시간 장을 시작하면 이 집에서 살게 돼요. 다른 집은 아래에서 구경할 수 있어요.</div>'}
  <h3>어떤 집에 살게 될까</h3><ul class="lad">${[6,5,4,3,2,1,0].map(k=>{const q=NEED[k]-p;return`<li><button data-h="${k}" aria-pressed="${k===t}">${homeIc(k)}<span>${HOMES[k].n}<small>${HOMES[k].c}</small></span><b>${has&&k===cur?'지금':has&&k>2&&q>0?`${won(q)} 더`:''}</b></button></li>`}).join('')}</ul><p class="sub">집을 누르면 구경할 수 있어요.</p>
  ${has&&cur===0?'<button id="hr">1억으로 다시 시작</button>':''}<button id="hx" class="main">닫기</button>`);$('body').scrollTop=0;
  $('body').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>sheet(+b.dataset.h));$('hx').onclick=close;if(has){$('hl').onclick=()=>loan('in');$('hp').onclick=()=>loan('out');if(cur===0){let sure=0;$('hr').onclick=()=>{if(!sure){sure=1;$('hr').textContent='정말요? 한 번 더 누르기';return}Day.reset()}}}}
