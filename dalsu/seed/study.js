@@ -142,8 +142,9 @@ function shape(){head('모양 사전',`캔들 ${CD.length}가지, 패턴 ${PT.le
 WD0.push(...NOTE.wd);
 // ── 원칙 ── 사기 전 확인표와 수량 계산. 표시는 공부방 기록(U)에 함께 담는다
 const ckL=(k,a)=>`<div class="ckl">${a.map((t,i)=>`<label><input type="checkbox" data-k="${k}${i}"${(U.ck||{})[k+i]?' checked':''}><span>${t}</span></label>`).join('')}</div>`;
-function rule(){head('원칙','사기 전에 보고 가요');const C=U.calc||(U.calc={a:'100,000,000',r:'1',b:'11,000',s:'10,800',g:'12,000'}),all=NOTE.eve.length+NOTE.day.length;
+function rule(){head('원칙','사기 전에 보고 가요');const C=U.calc||(U.calc={a:'100,000,000',r:'1',b:'11,000',s:'10,800',g:'12,000'}),all=NOTE.fst.length+NOTE.eve.length+NOTE.day.length;
  main(`<div class="tea"><div>${tea('point')}</div><div class="bub"><b>빈칸이 있으면 넘겨요</b><span>하나씩 눌러 채워 보세요.</span></div></div>
+ <h3>회사부터 거르기</h3>${ckL('f',NOTE.fst)}${LI('하나라도 있으면 탈락',NOTE.out,'')}${LI('있으면 감점',NOTE.low,'')}<p class="sub">DART에서 회사 이름을 찾아 최근 사업보고서와 공시 제목을 봐요.</p>
  <h3>전날 저녁에</h3>${ckL('e',NOTE.eve)}
  <h3>사기 직전에</h3>${ckL('d',NOTE.day)}<div class="row sco"><span id="yCn" aria-live="polite"></span><button id="yCx" class="x">모두 지우기</button></div>
  <h3>몇 주 살까요?</h3><div class="cnt"><p>한 번에 잃어도 되는 돈을 손절 폭으로 나누면 수량이 나와요.</p><div class="cal">${[['a','내 돈 (원)'],['r','잃어도 되는 만큼 (%)'],['b','살 값 (원)'],['s','손절할 값 (원)'],['g','팔 값 (원)']].map(([k,t])=>`<label>${t}<input data-c="${k}" inputmode="${k==='r'?'decimal':'numeric'}" value="${String(C[k]).replace(/[^\d.,]/g,'')}"></label>`).join('')}</div><div id="yCo" aria-live="polite"></div></div>
