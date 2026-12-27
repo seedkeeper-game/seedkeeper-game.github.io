@@ -1,4 +1,4 @@
-// 달수의 하루(카페와 햇살빌라)를 여는 문. 거기서 번 월급은 실시간 계좌로 들어오고, 사는 집은 계좌가 정한다
+// 달수의 하루(카페와 전세로 사는 우리 집)를 여는 문. 거기서 번 월급은 실시간 계좌로 들어오고, 사는 집은 계좌가 정한다
 const Dalsu=window.Dalsu=(()=>{const PK='dalsu-pay-v1',NK='dalsu-note-v1';let fr=null,up=false,ring='',want=false;
 const has=()=>{const v=store('seed-live-v1');return!!(v&&v.live&&v.pos)},pend=()=>(store(PK)||{}).n||0;
 // 아직 실시간 장을 열지 않았으면 모아 뒀다가 계좌가 생길 때 넣는다
