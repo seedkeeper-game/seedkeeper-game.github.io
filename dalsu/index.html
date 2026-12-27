@@ -112,4 +112,8 @@ dialog{border:0;padding:10px 0 0;background:var(--bg);color:var(--ink);width:min
 Day.init();Study.init();$('hS').onclick=()=>Study.open();$('hV').onclick=()=>first(()=>{const e=$('hV').querySelector('span');if(e)e.textContent='장 여는 중...';setTimeout(()=>Day.live(),40)});$('hD').onclick=()=>first(()=>Day.begin(Day.newSeed()));$('hC').onclick=e=>{const b=e.target.closest('[data-c]');if(b)first(()=>Day.resume())};$('hT').onclick=()=>notice();$('st').onclick=()=>story();
 
 const go=d=>{if(d&&d.mode==='day'&&d.s)Day.restore(d.s);else home()},hot=window.claude&&window.claude.hot;hot?.snapshot?.(()=>({mode,s:mode==='day'?Day.S:null}));hot?.ready?hot.ready(go):go(hot?.data);
-}</script><script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
+}</script><script>if('serviceWorker'in navigator){const W=navigator.serviceWorker;let had=!!W.controller,t=0;
+// 새 버전이 오면 하던 일을 끊지 않고, 첫 화면에 있거나 화면이 꺼져 있을 때 새로 연다
+const free=()=>mode==='home'?!$('dlg').open:document.hidden&&!(mode==='day'&&Day.S&&!Day.S.live);
+W.addEventListener('controllerchange',()=>{if(!had){had=true;return}if(!t)t=setInterval(()=>{if(!free())return;clearInterval(t);if(mode==='day')Day.save();location.reload()},700)});
+addEventListener('load',()=>W.register('sw.js',{updateViaCache:'none'}).then(r=>addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{}))}</script></body></html>
