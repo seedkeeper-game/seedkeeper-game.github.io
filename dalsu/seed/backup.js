@@ -1,5 +1,5 @@
 // 저장 백업과 되살리기. 모든 저장을 한 줄짜리 코드로 묶는다. 코드 모양: SEED1.<검사값>.<내용>
-const Backup=(()=>{const KEYS=['seed-live-v1','seed-day-v1','seed-game-v1','seed-plan-v1','seed-flowers-v1','seed-intro-v3','seed-chart-v1','seed-study-v1','seed-coach-v1'],UN='seed-undo-v1',BK='seed-bk-v1',MAX=3e6;
+const Backup=(()=>{const KEYS=['seed-live-v1','seed-day-v1','seed-game-v1','seed-plan-v1','seed-flowers-v1','seed-intro-v3','seed-study-v1','seed-coach-v1'],UN='seed-undo-v1',BK='seed-bk-v1',MAX=3e6;
 const saver=(()=>{try{return window.claude&&window.claude.use?window.claude.use('downloads').catch(()=>null):Promise.resolve(window.claude?null:{save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain'}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)}})}catch{return Promise.resolve(null)}})();
 let dl=null,code='',got=null,msg='',gen=0;saver.then(x=>{dl=x;if($('bkF'))$('bkF').hidden=!x});
 const crc=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return(h>>>0).toString(36)};

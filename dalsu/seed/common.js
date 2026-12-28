@@ -11,8 +11,8 @@ const won=x=>{x=Math.round(x);const a=Math.abs(x),e=Math.floor(a/1e8),m=Math.flo
 const pw=x=>(x>0?'+':'')+won(x),sg=(x,d=1)=>(x>0?'+':'')+(x*100).toFixed(d)+'%',cl=x=>x>0?'up':x<0?'dn':'',num=x=>x.toLocaleString();
 const bat=w=>{const c=w.charCodeAt(w.length-1)-44032;return c>=0&&c%28>0},iga=w=>w+(bat(w)?'이':'가'),eun=w=>w+(bat(w)?'은':'는'),eul=w=>w+(bat(w)?'을':'를');
 const wait=ms=>new Promise(r=>setTimeout(r,ms)),still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-// 없앤 기능(미션·알림)이 남긴 저장을 치운다
-try{for(const k of['seed-mission-v1','seed-alert-v1','seed-alert-v1-log'])localStorage.removeItem(k)}catch{}
+// 없앤 기능(미션·알림·차트 안내)이 남긴 저장을 치운다
+try{for(const k of['seed-mission-v1','seed-alert-v1','seed-alert-v1-log','seed-chart-v1'])localStorage.removeItem(k)}catch{}
 let noSave=false,frozen=false;const store=(k,v)=>{if(frozen&&v!==undefined)return;try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{if(v!==undefined)noSave=true;return null}};
 const FL=Object.assign({n:0,k:{}},store('seed-flowers-v1')||{});
 const bloom=k=>{if(FL.k[k])return false;FL.k[k]=1;FL.n++;store('seed-flowers-v1',FL);return true};
@@ -54,12 +54,5 @@ let homeT=0;function home(){Day.halt();show('home');close();Dalsu.flush();const 
 $('hB').innerHTML=`저장 백업<small>${Backup.note(has)}</small>`;$('hB').onclick=()=>Backup.show();$('hC').innerHTML=(d&&!d.done&&d.open?`<button data-c="day">4분 연습 이어서 하기 (${d.t?hhmmF(d.t):'09:00'})</button>`:'');
  store('seed-ping',1);$('hF').textContent=noSave?'이 브라우저에는 저장이 안 돼요. 창을 닫으면 지금까지 한 게 사라져요.':FL.n?`지금까지 핀 행복 꽃 ${FL.n}송이`:'돈과 마음을 둘 다 지키면 창가에 꽃이 한 송이 피어요.'}
 const hhmmF=t=>{const x=540+Math.min(390,Math.floor(t/SUB));return String(x/60|0).padStart(2,'0')+':'+String(x%60).padStart(2,'0')},hhmmss=()=>{const s=Day.nowK().s;return[s/3600|0,s/60%60|0,s%60].map(x=>String(x).padStart(2,'0')).join(':')};
-// 이 게임은 차트만 보고 한다는 안내. 처음 들어갈 때 한 번, 그 뒤로는 첫 화면에서 다시 볼 수 있다
-const noticePic=()=>{let k='';const C=[[62,70],[70,64],[66,80],[80,74],[76,92],[92,86],[88,104],[104,98],[100,116]];C.forEach(([a,b],i)=>{const u=b>=a,x=136+i*12.500;k+=ln(`M${x} ${150-Math.max(a,b)-5}V${150-Math.min(a,b)+5}`,1.700,u?'#e0483f':'#3f7fd6')+rc(x-3.800,150-Math.max(a,b),7.600,Math.max(3,Math.abs(a-b)),u?'#e0483f':'#3f7fd6',0,1.500)});
- return pic({W:360,H:176,bg:`${wash(-5,-5,370,190,'#fff6e2','#ffe6c6')}${plank(-5,148,370,40,'#efc794')}${bl0('M-5 148H365',1.800)}
- ${bl0('M142 130L132 166M226 130L236 166',4.500,'#b07a50')}${bx(120,20,128,112,'#fffdf8',10,2.200)}${bl0('M128 54H240M128 80H240M128 106H240',1,'#f0dfc8')}${k}${ln('M134 92Q160 84 184 72T238 40',2.200,'#d08114')}${txt('차트',184,16,0)}
- ${at(272,84,1,bs('M4 4L30-6 38 40 10 48Z',WH,1.800)+ln('M12 10l14-5M14 17l15-5M16 24l14-5',1.500,'#a39a9e'),-8)}${at(306,78,1,bs('M0 2H30V50H0Z','#fff',1.800)+rc(5,8,20,4,'#c9c1c4')+rc(6,28,4,12,'#a9c8e8')+rc(13,22,4,18,'#a9c8e8')+rc(20,17,4,23,'#a9c8e8'),7)}
- ${bs('M258 112H350V160H258Z','#dcb17c',1.800)}${bs('M258 112L250 122H342L350 112Z','#e6c192',1.800)}${txt('안 봐요',304,144,16,'#8a5f3c')}${txt('뉴스',282,76,12,'#8a5f3c','middle',-10)}${txt('실적',326,72,12,'#8a5f3c','middle',6)}`,ch:[{a:'point',x:56,y:164,s:.88}]},'','차트판을 가리키는 달수와, 상자에 넣어 둔 신문과 보고서')};
-function notice(done){open(`<figure class="end">${noticePic()}</figure><h2 class="c">오직 차트로 하는 게임이에요</h2><p>뉴스나 회사 실적을 보고 살지 말지 고르는 게임이 아니에요. 봉, 이동평균선, 거래량, 매물대, RSI만 보고 스스로 판단해요.</p><div class="tip"><b>장중에는 뉴스가 없어요</b>크게 움직인 이유는 장이 끝난 다음 일지에서 재미로만 볼 수 있어요. 카더라가 떠드는 말도 근거가 되지 않아요.</div><div class="tip"><b>진짜 투자는 차트만으로 안 돼요</b>시장, 돈의 길, 재료, 회사까지 같이 봐요. 차트 공부방의 ‘종합’에 정리해 뒀어요.</div><p class="sub">회사와 주가는 모두 가상이에요. 게임 결과가 실제 투자 수익을 보장하지 않아요.</p><button id="nok" class="main">차트만 볼게요</button>`);$('nok').onclick=()=>{store('seed-chart-v1',1);close();done&&done()}}
-const first=f=>{const g=()=>store('seed-chart-v1')?f():notice(f);store('seed-intro-v3')?g():story(g)};
+const first=f=>store('seed-intro-v3')?f():story(f);
 paint0();
