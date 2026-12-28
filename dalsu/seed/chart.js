@@ -27,7 +27,14 @@ function path(i,g){return memo(i+'|'+g,()=>{const st=M.stocks[i],d=g-M.H,kp=M.or
 function minBars(i,g,m,t){const f=()=>{const q=path(i,g),w=m*SUB,n=Math.max(1,Math.ceil(t/w)),out=[],sg=W===WL?segs(mkOf(i),g):null;for(let b=0;b<n;b++){const s=b*w,e=Math.min(t,s+w);if(sg&&!sg.some(x=>x.a*SUB<Math.max(e,s+1)&&x.b*SUB>s))continue;let o=b?q.p[s+1]:q.p[0],h=o,l=o,v=0;for(let k=s;k<=e;k++){if(k>s||!b){const x=q.p[k];if(x>h)h=x;if(x<l)l=x}if(k<e)v+=q.v[k]}out.push([o,h,l,q.p[e],v,g*NS+s])}return out};return t>=NS?memo('m'+i+'|'+g+'|'+m,f):f()}
 function partDay(i,g,t){if(t>=NS)return[...M.stocks[i].all[g],g*NS];const q=path(i,g);let h=q.p[0],l=h,v=0;for(let k=0;k<=t;k++){const x=q.p[k];if(x>h)h=x;if(x<l)l=x;if(k<t)v+=q.v[k]}return[q.p[0],h,l,q.p[t],v,g*NS]}
 const fold=(a,b)=>a?[a[0],Math.max(a[1],b[1]),Math.min(a[2],b[2]),b[3],a[4]+b[4],a[5]]:b.slice();
-function bars(i,tf,g,t){const A=M.stocks[i].all;
+// 미장의 하루는 한국 시각 오전 11시에 시작해 다음 날 오전 10시에 끝난다(서머타임이면 한 시간씩 이르다). 일봉·주봉·월봉은 자정이 아니라 이 하루로 묶는다
+// KC(월요일) 전과 두세 주보다 오래된 봉은 0시 기준 봉을 쓰고, 토요일 새벽만 금요일에 붙인다. 이음매는 늘 주말이라 빈틈이 없다
+const uz=D=>sumr(WL.dn(D))?60:0,uTr=D=>trd('u',WL.dn(D)),uCur=(g,t)=>{let D=t/SUB<600-uz(g-1)?g-1:g;while(!uTr(D))D--;return D};
+const uCut=(i,g,a,b)=>{const q=path(i,g);let h=q.p[a],l=h,v=0;for(let k=a;k<=b;k++){const x=q.p[k];if(x>h)h=x;if(x<l)l=x;if(k<b)v+=q.v[k]}return[q.p[a],h,l,q.p[b],v]};
+const uDay=(i,D,g,t)=>{const a=(660-uz(D))*SUB,st=D*NS+a;if(g===D)return t>a?[...uCut(i,D,a,Math.min(t,NS)),st]:null;return fold([...(D<g?memo('ua'+i+'|'+D,()=>uCut(i,D,a,NS)):[]),st],uCut(i,D+1,0,Math.min(g>D+1?NS:t,(600-uz(D))*SUB)))};
+function uDays(i,g,t){const A=M.stocks[i].all,c=uCur(g,t),past=memo('ud'+i+'|'+c,()=>{const lim=Math.max(KC,WL.wk0(WL.wk(c-14))),o=[];for(let D=0;D<c;D++){if(!uTr(D))continue;if(D>=lim){o.push(memo('uf'+i+'|'+D,()=>uDay(i,D,D+2,0)));if(D<c-12)cache.delete(i+'|'+D);continue}let b=[...A[D],D*NS+(660-uz(D))*SUB];for(let k=D+1;k<c&&!uTr(k);k++)if(segs('u',k).length)b=fold(b,A[k]);o.push(b)}return o}),z=uDay(i,c,g,t);return z?past.concat([z]):past}
+function uBars(i,tf,g,t){const L=uDays(i,g,t);if(tf==='d')return L.slice(-320);const of=tf==='w'?W.wk:W.mo,o=[];let w=null;for(const b of L){const k=of(Math.floor(b[5]/NS));if(k===w)o[o.length-1]=fold(o[o.length-1],b);else{o.push(b);w=k}}return o.slice(tf==='w'?-160:-75)}
+function bars(i,tf,g,t){const A=M.stocks[i].all;if(W===WL&&typeof tf!=='number'&&mkOf(i)==='u')return uBars(i,tf,g,t);
  if(typeof tf==='number'){const past=memo('p'+i+'|'+tf+'|'+g,()=>{let o=[];for(let k=1,n=0;n<W.back[tf]&&k<12&&g-k>=0;k++)if(!shut(i,g-k)){n++;o=minBars(i,g-k,tf,NS).concat(o)}return o});return past.concat(minBars(i,g,tf,t))}
  const L=W===WL?segs(mkOf(i),g):null,today=L&&!(L.length&&t>L[0].a*SUB)?null:partDay(i,g,t);if(tf==='d')return memo('d'+i+'|'+g,()=>{const s=Math.max(0,g-320);return A.slice(s,g).map((c,k)=>[...c,(s+k)*NS]).filter((c,k)=>!shut(i,s+k))}).concat(today?[today]:[]);
  const of=tf==='w'?W.wk:W.mo,at0=tf==='w'?W.wk0:W.mo0,cur=of(g),b=memo(tf+i+'|'+g,()=>{const o=[];for(let w=cur-(tf==='w'?160:75);w<cur;w++){const a=at0(w),z=at0(w+1);if(a<0)continue;let f=null;for(let k=a;k<z;k++)if(!shut(i,k))f=fold(f,[...A[k],k*NS]);if(f)o.push(f)}let f=null;for(let k=Math.max(0,at0(cur));k<g;k++)if(!shut(i,k))f=fold(f,[...A[k],k*NS]);return{o,f}}),z=today?fold(b.f,today):b.f;return b.o.concat(z?[z]:[])}
@@ -45,7 +52,9 @@ function barLabel(tf,a,g){const d=Math.floor(a/NS),k=g-d;if(typeof tf==='number'
  if(W===WL){const t=WL.dt(d);return tf==='d'?dayName(d):tf==='w'?mdOf(d)+' 주':t.getUTCFullYear()+'년 '+(t.getUTCMonth()+1)+'월'}
  if(tf==='d')return k?k+'일 전 ('+WD[W.wd(d)]+')':'오늘';if(tf==='w'){const w=W.wk(g)-W.wk(d);return w?w+'주 전':'이번 주'}const w=W.mo(g)-W.mo(d);return w?w+'달 전':'이번 달'}
 // 이 봉이 끝나기까지 남은 실제 시간(실시간 장에서만)
-function leftText(tf,g,sec){const f=(x)=>{const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=String(x%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s};if(typeof tf==='number')return f(tf*60-sec%(tf*60));if(tf==='d')return f(86400-sec);const e=(tf==='w'?W.wk0(W.wk(g)+1):W.mo0(W.mo(g)+1))-g;return e>1?e+'일 남음':f(86400-sec)}
+function leftText(tf,g,sec,mk){const f=(x)=>{const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=String(x%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+s:m+':'+s};if(typeof tf==='number')return f(tf*60-sec%(tf*60));
+ // 일봉은 그날 마지막 장이 끝나는 때(국장 20:00, 미장 다음 날 10:00)까지, 주봉·월봉은 남은 거래일로 센다
+ const u=mk==='u',D=u?uCur(g,sec/60*SUB):g,L=segs('k',g),end=u?(D-g)*1440+2040-uz(D):L.length?L[L.length-1].e:1440;let n=1;if(tf!=='d'){const z=tf==='w'?W.wk0(W.wk(D)+1):W.mo0(W.mo(D)+1);for(let k=D+1;k<z;k++)if(trd(mk,WL.dn(k)))n++}return n>1?n+'일 남음':f(Math.max(0,Math.ceil(end*60-sec)))}
 let COL=null,COLt=0;function cols(){const n=performance.now();if(!COL||n-COLt>700){COL={};for(const k of['ink','sub','line','up','dn','bg','m5','m20','m60','rsi'])COL[k]=getComputedStyle($('c-'+k)).color;COLt=n}return COL}
 const N=x=>Math.round(x).toLocaleString();const vol=v=>v>=1e8?(v/1e8).toFixed(1)+'억':v>=1e4?(v/1e4).toFixed(v>=1e6?0:1)+'만':String(Math.round(v));
 const FT='"IBM Plex Sans KR",system-ui,sans-serif';
