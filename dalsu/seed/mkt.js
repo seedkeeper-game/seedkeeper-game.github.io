@@ -27,10 +27,26 @@ chz:()=>uni(['M8 56L78 22Q92 34 92 50V84H8Z'],'#ffd45c',FW)+ln('M8 56H92',3,K)+[
 cup:()=>ln('M34 24q-6-8 0-14M50 22q-6-8 0-14M66 24q-6-8 0-14',3.4,'#c9b8a8')+uni(['M20 40H80L71 92H29Z'],'#ff8a6a',FW)+pt('M23 50H77L76 57H24Z','#fff')+uni(['M15 30H85V42H15Z'],'#fff2dc',FW),
 soda:()=>uni(['M26 24Q50 14 74 24V84Q50 96 26 84Z'],'#7ed0b0',FW)+pt('M28 30Q50 38 72 30V38Q50 46 28 38Z','#fff')+uni([E(50,24,22,6)],'#e3ecee',3)});
 Object.assign(FP,{pud:[50,65],jel:[50,60],don:[50,69],mac:[50,43],ice:[50,39],pop:[50,64],rice:[50,54],milk:[50,56],egg:[50,53],chz:[50,66],cup:[50,70],soda:[50,60]});
+// 미국 거리. 어느 골목으로 옮겨도 미장 종목은 같다. 값은 원으로 바꿔서 보여 준다
+const US=[
+{k:0,p:240000,v:2.4e11,name:'햄버거소프트',s:'햄버거',taste:'순한맛',art:'burg',ds:'층층이 쌓여 있어 잘 안 무너져요.',up:['햄버거소프트, 새 프로그램이 불티나요','햄버거소프트, 온 세계가 구독했어요'],dn:['햄버거소프트, 접속이 잠깐 끊겼어요','햄버거소프트, 기대보다 덜 벌었대요']},
+{k:0,p:96000,v:1.2e11,name:'베이글음료',s:'베이글',taste:'순한맛',art:'bagel',ds:'밋밋해도 매일 팔려요.',up:['베이글음료, 배당을 늘렸어요','베이글음료, 아침마다 줄이 길어요'],dn:['베이글음료, 밀가루값이 올랐어요','베이글음료, 새 맛이 안 팔렸대요']},
+{k:1,p:215000,v:3e11,name:'피자반도체',s:'피자',taste:'중간맛',art:'pizza',ds:'여덟 조각이 다 뜨거워요. 가끔 식어요.',up:['피자반도체, 주문이 내년까지 찼어요','피자반도체, 새 칩이 바삭하대요'],dn:['피자반도체, 재고가 식어 버렸대요','피자반도체, 큰손님이 주문을 줄였어요']},
+{k:1,p:142000,v:1.4e11,name:'타코우주',s:'타코',taste:'중간맛',art:'taco',ds:'위로 솟는데 속이 자주 쏟아져요.',up:['타코우주, 로켓이 제자리에 내려앉았어요','타코우주, 달까지 배달을 땄어요'],dn:['타코우주, 발사가 또 미뤄졌어요','타코우주, 로켓이 조금 기울었대요']},
+{k:2,p:150000,v:3.4e11,name:'핫도그모터스',s:'핫도그',taste:'매운맛',art:'hotd',ds:'달릴 때는 무섭게 달려요.',up:['핫도그모터스, 스스로 가는 차가 나왔어요','핫도그모터스, 예약이 하루 만에 찼어요'],dn:['핫도그모터스, 차를 다시 불러들였어요','핫도그모터스, 사장님 말 한마디에 흔들렸어요']},
+{k:2,p:47000,v:1.6e11,name:'팬케이크코인',s:'팬케이크',taste:'매운맛',art:'panc',ds:'뒤집히는 건 한순간이에요.',up:['팬케이크코인, 손님이 두 배로 늘었어요','팬케이크코인, 큰 은행이 관심을 보였대요'],dn:['팬케이크코인, 한쪽이 타 버렸대요','팬케이크코인, 조사를 받는대요']}];
+Object.assign(FD,{
+burg:()=>uni(['M12 74H88V80Q88 92 74 92H26Q12 92 12 80Z'],'#e9b56f',FW)+uni(['M9 62Q9 56 16 56H84Q91 56 91 62V68Q91 76 84 76H16Q9 76 9 68Z'],'#9a5a3a',FW)+pt('M8 52H92L86 61 78 55 70 62 60 55 50 62 40 55 30 62 22 55 14 61Z','#8ccf6a')+uni(['M10 52C10 28 28 16 50 16S90 28 90 52Z'],'#f0b765',FW)+ln('M32 27l4 2M48 22l5 1M66 28l4-1',3,'#fff3d6'),
+bagel:()=>uni([E(50,56,41,35)],'#d99a54',FW)+uni([E(50,40,12,7)],'#fff6ea',3)+ln('M24 44l4 3M20 58l5 1M34 28l4 3M66 30l4-2M74 44l5-2M80 58l-5 2M60 82l3-4M36 82l3-4',2.800,'#fff1cf'),
+pizza:()=>uni(['M12 28Q50 8 88 28L54 92Q50 97 46 92Z'],'#ffd45c',FW)+uni(['M8 30Q50 4 92 30L88 40Q50 20 12 40Z'],'#d98f4e',FW)+[[36,46,6],[64,46,6],[50,80,5]].map(([x,y,r])=>el(x,y,r,r,'#e2614a')).join(''),
+taco:()=>uni(['M10 74C10 40 28 22 54 22S94 44 94 74Z'],'#8ccf6a',FW)+[[34,34,6],[54,25,6],[74,36,6]].map(([x,y,r])=>el(x,y,r,r,'#e2614a')).join('')+uni(['M6 80C6 48 24 32 48 32S88 50 88 80Q48 90 6 80Z'],'#f3c25b',FW),
+hotd:()=>uni(['M12 48H88Q96 62 88 76 80 88 64 88H36Q20 88 12 76 4 62 12 48Z'],'#e9b56f',FW)+uni(['M12 34H88Q98 34 98 44T88 54H12Q2 54 2 44T12 34Z'],'#d8583f',FW)+ln('M14 45q6-8 12 0t12 0 12 0 12 0 12 0 12 0',4,'#ffd84d'),
+panc:()=>uni([E(50,80,40,13)],'#d98f4e',FW)+uni([E(50,66,40,14)],'#e6a45d',FW)+uni([E(50,50,40,16)],'#f0b765',FW)+pt('M22 44Q50 32 78 44 80 52 72 52 68 64 63 53 50 58 38 53 33 68 29 52 20 52 22 44Z','#a9562c')+uni(['M40 28H60V40H40Z'],'#fff0a8',3)});
+Object.assign(FP,{burg:[50,40],bagel:[50,68],pizza:[50,60],taco:[46,62],hotd:[50,70],panc:[50,66]});
 const SETN=['분식 골목','디저트 골목','편의점 골목'],MOOD={'':'보통장',up:'상승장',dn:'하락장',sd:'횡보장'};
 // 옮기기 전 골목의 기록에는 골목 번호(s)가 붙어 있다
-const SQ=x=>x.s!==undefined&&SETS[x.s]?SETS[x.s][x.i]:SP[x.i],SQK=k=>{const[s,i]=String(k).split('-');return i===undefined?SP[+s]:SETS[+s][+i]};
-const mkKey=m=>m?[m.s,m.m,m.seed,m.d].join():'0',setSP=m=>{const L=SETS[m&&SETS[m.s]?m.s:0];if(SP[0]!==L[0])L.forEach((x,i)=>SP[i]=x)};
+const SQ=x=>x.i>5?US[x.i-6]:x.s!==undefined&&SETS[x.s]?SETS[x.s][x.i]:SP[x.i],SQK=k=>{const[s,i]=String(k).split('-'),n=+(i===undefined?s:i);return n>5?US[n-6]:i===undefined?SP[n]:SETS[+s][n]};
+const mkKey=m=>m?[m.s,m.m,m.seed,m.d].join():'0',setSP=m=>{const L=SETS[m&&SETS[m.s]?m.s:0].concat(W===WL?US:[]);if(SP[0]!==L[0]||SP.length!==L.length){SP.length=0;SP.push(...L)}};
 const mkMood=(m,d)=>m&&m.m&&(d===undefined||m.d===undefined||d<=m.d+MOOD_D)?m.m:'',mkName=(m,d)=>`${SETN[m?m.s:0]} ${MOOD[mkMood(m,d)]}`;
 const Mkt=(()=>{const L={'':'M4 26L14 16 24 24 34 12 44 22 54 10 64 20 74 14',up:'M4 32L16 25 26 28 40 16 50 20 74 5',dn:'M4 5L16 13 26 9 40 21 50 17 74 32',sd:'M4 18L14 10 24 26 36 10 48 26 60 10 74 20'},W0={'':'그날그날 달라요','up':'오르는 날이 많아요','dn':'내리는 날이 많아요','sd':'오르내리며 제자리'},C={'':'var(--sub)',up:'var(--up)',dn:'var(--dn)',sd:'var(--main)'};
 let s=0,m='';
@@ -39,8 +55,8 @@ function draw(){const S=Day.S,c=S.mk,y=$('body').scrollTop,h=Object.entries(S.po
  open(`<h2>장 바꾸기</h2><p>지금은 <b>${mkName(c,S.d)}</b>이에요. 고르면 새 차트로 옮겨 가요.</p>
  ${h.length||S.ord.length?`<div class="tip"><b>옮기기 전에 정리해요</b>${h.length?`가진 주식 ${h.length}개는 지금 값에 팔아요. 손익 <span class="${cl(Math.round(ev))}">${pw(ev)}</span>`:''}${h.length&&S.ord.length?'<br>':''}${S.ord.length?`걸어 둔 예약 ${S.ord.length}개는 취소돼요.`:''}</div>`:''}
  <h3>장 분위기</h3><div class="mkm" role="group" aria-label="장 분위기">${Object.keys(MOOD).map(k=>`<button data-m="${k}" aria-pressed="${k===m}"><svg viewBox="0 0 78 37" aria-hidden="true"><path d="${L[k]}" fill="none" stroke="${C[k]}" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${MOOD[k]}</b><small>${W0[k]}</small></button>`).join('')}</div>
- <h3>종목</h3><div class="mks" role="group" aria-label="종목">${SETS.map((l,k)=>`<button data-s="${k}" aria-pressed="${k===s}"><b>${SETN[k]}</b><span>${l.map(x=>svg(food(x.art,k===s?'joy':'ok'),'-6 -6 112 112')).join('')}</span><small>${l.map(x=>x.s).join(', ')}</small></button>`).join('')}</div>
- <p class="sub">${S.live?'내 계좌, 월급, 집, 거래 내역은 그대로 이어져요. ':'연습 장은 1억으로 새로 시작해요. '}${m?`${MOOD[m]}이라고 날마다 ${m==='up'?'오르지는':m==='dn'?'내리지는':'잔잔하지는'} 않아요. ${S.live?'분위기는 두 달쯤 이어지다 풀려요.':''}`:''}</p>
+ <h3>${S.live?'국장 종목':'종목'}</h3><div class="mks" role="group" aria-label="종목">${SETS.map((l,k)=>`<button data-s="${k}" aria-pressed="${k===s}"><b>${SETN[k]}</b><span>${l.map(x=>svg(food(x.art,k===s?'joy':'ok'),'-6 -6 112 112')).join('')}</span><small>${l.map(x=>x.s).join(', ')}</small></button>`).join('')}</div>
+ <p class="sub">${S.live?'내 계좌, 월급, 집, 거래 내역은 그대로 이어져요. ':'연습 장은 1억으로 새로 시작해요. '}${S.live?'미장 종목은 그대로고 차트만 새로 그려요. ':''}${m?`${MOOD[m]}이라고 날마다 ${m==='up'?'오르지는':m==='dn'?'내리지는':'잔잔하지는'} 않아요. ${S.live?'분위기는 두 달쯤 이어지다 풀려요.':''}`:''}</p>
  <div id="mft">${c&&S.live?'<button id="mo0">원래 장으로</button>':''}<button id="mgo" class="main">${same?'새 차트로 옮기기':'이 장으로 옮기기'}</button></div>`);$('body').scrollTop=y;
  $('body').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{m=b.dataset.m;draw()});$('body').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{s=+b.dataset.s;draw()});
  const go=(b,x)=>{b.disabled=true;b.textContent='새 차트를 펴는 중';setTimeout(()=>Day.move(x),40)};$('mgo').onclick=e=>go(e.currentTarget,{s,m});if($('mo0'))$('mo0').onclick=e=>go(e.currentTarget,null)}
