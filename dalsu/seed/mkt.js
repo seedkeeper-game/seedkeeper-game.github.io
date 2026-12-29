@@ -59,5 +59,11 @@ function draw(){const S=Day.S,c=S.mk,y=$('body').scrollTop,h=Object.entries(S.po
  <p class="sub">${S.live?'내 계좌, 월급, 집, 거래 내역은 그대로 이어져요. ':'연습 장은 1억으로 새로 시작해요. '}${S.live?'미장 종목은 그대로고 차트만 새로 그려요. ':''}${m?`${MOOD[m]}이라고 날마다 ${m==='up'?'오르지는':m==='dn'?'내리지는':'잔잔하지는'} 않아요. ${S.live?'분위기는 두 달쯤 이어지다 풀려요.':''}`:''}</p>
  <div id="mft">${c&&S.live?'<button id="mo0">원래 장으로</button>':''}<button id="mgo" class="main">${same?'새 차트로 옮기기':'이 장으로 옮기기'}</button></div>`);$('body').scrollTop=y;
  $('body').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{m=b.dataset.m;draw()});$('body').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{s=+b.dataset.s;draw()});
- const go=(b,x)=>{b.disabled=true;b.textContent='새 차트를 펴는 중';setTimeout(()=>Day.move(x),40)};$('mgo').onclick=e=>go(e.currentTarget,{s,m});if($('mo0'))$('mo0').onclick=e=>go(e.currentTarget,null)}
+ const run=(b,x)=>{b.disabled=true;b.textContent='새 차트를 펴는 중';setTimeout(()=>Day.move(x),40)},go=(b,x)=>Object.keys(Day.S.pos).length||Day.S.ord.length?warn(x,run):run(b,x);$('mgo').onclick=e=>go(e.currentTarget,{s,m});if($('mo0'))$('mo0').onclick=e=>go(e.currentTarget,null)}
+// 가진 주식이나 예약이 있으면 옮기기 전에 한 번 더 묻는다
+function warn(x,run){const S=Day.S,L=Object.entries(S.pos).map(([i,o])=>({i:+i,q:o.q,g:(Day.P(+i)*(1-FS)-o.avg*(1+FB))*o.q})),t=L.reduce((a,z)=>a+z.g,0),n=S.ord.length;
+ open(`<h2>${L.length?S.live?'가진 주식이 모두 팔려요':'가진 주식이 사라져요':'걸어 둔 예약이 취소돼요'}</h2><p>${S.live?`장을 바꾸면 ${L.length?'가진 주식을 <b>지금 값에 바로 팔아요.</b> 되돌릴 수 없어요.':'예약은 모두 지워져요.'}`:'연습 장은 1억으로 새로 시작해요. 지금 하던 연습은 끝나요.'}</p>
+ ${L.length?`<dl class="spc mkw">${L.map(z=>`<div><dt>${SP[z.i].name}</dt><dd>${num(z.q)}주 <span class="${cl(Math.round(z.g))}">${pw(z.g)}</span></dd></div>`).join('')}${L.length>1?`<div><dt>모두</dt><dd><span class="${cl(Math.round(t))}">${pw(t)}</span></dd></div>`:''}</dl><p class="sub">수수료와 세금을 뺀 손익이에요. 파는 순간 값이 조금 달라질 수 있어요.</p>`:''}${L.length&&n?`<p class="sub">걸어 둔 예약 ${n}개도 취소돼요.</p>`:''}
+ <div id="mft"><button id="mwn">그만두기</button><button id="mwy" class="main">${L.length&&S.live?'팔고 옮기기':'그래도 옮기기'}</button></div>`);
+ $('mwn').onclick=draw;$('mwy').onclick=e=>run(e.currentTarget,x)}
 return{show}})();
